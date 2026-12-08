@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Codimma — Download for Windows, macOS and Linux</title>
-<meta name="description" content="Codimma: a code editor with an AI assistant, terminal and file explorer in one program. Download it for Windows, macOS or Linux and learn how to install it.">
+<title>Codimma — Download for Windows and Linux</title>
+<meta name="description" content="Codimma: a code editor with an AI assistant, terminal and file explorer in one program. Download it for Windows or Linux and learn how to install it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23111'/%3E%3Cpath d='M347.9 178.9A120 120 0 1 0 347.9 333.1' fill='none' stroke='%23cc092f' stroke-width='56' stroke-linecap='round'/%3E%3Cpath d='M234 224L282 256 234 288' fill='none' stroke='%23ffcb00' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#050505;--side:#0a0a0b;--act:#000;--line:#3a3a3f;--inpb:#55555c;--tx:#d4d4d4;--dim:#8a8a8f;--hi:#fff;--sel:#17171a;--bar:#cc092f;--red:#cc092f;--yel:#ffcb00;--r:8px;
@@ -52,8 +52,8 @@ h2{margin:0 0 10px;font-size:clamp(28px,3.6vw,40px);line-height:1.15;font-weight
 .feat div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
 .feat b{color:var(--hi);font-weight:600}.feat span{color:var(--tx)}
 
-/* download: um bloco dividido em dois */
-.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;background:var(--side);overflow:hidden}
+/* download: Windows e Linux */
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;background:var(--side);overflow:hidden}
 .dl>div{padding:34px;display:flex;flex-direction:column;gap:14px;position:relative}
 .dl>div+div{border-left:1px solid var(--line)}
 .dl>div.rec{box-shadow:inset 0 0 0 2px var(--bar)}
@@ -153,14 +153,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div>
     <div class="pill"><i></i>Version <span class="v"></span> available</div>
     <h1>Code with AI, right on your computer.</h1>
-    <p class="lead">Codimma brings a code editor, an AI assistant, a terminal and a file explorer into one program. Available for Windows, macOS and Linux.</p>
+    <p class="lead">Codimma brings a code editor, an AI assistant, a terminal and a file explorer into one program. Available for Windows and Linux.</p>
     <div class="cta" style="flex-direction:column;align-items:flex-start;gap:12px">
       <span id="detect" role="status"></span>
       <a class="btn big" id="heroDl" href="#baixar"><svg class="ic"><use href="#i-dl"/></svg><span>Download Codimma</span></a>
       <a class="btn ghost" href="#instalar" style="padding:8px 0;background:none;border:0">How to install</a>
     </div>
-    <div class="chips"><a class="chip" data-os="win" href="#boxWin"><svg class="ic"><use href="#i-win"/></svg>Windows</a><a class="chip" data-os="mac" href="#boxMac"><svg class="ic"><use href="#i-mac"/></svg>macOS</a><a class="chip" data-os="linux" href="#boxLinux"><svg class="ic"><use href="#i-linux"/></svg>Linux</a></div>
-    <small>Version <span class="v"></span> · Windows 10 or later · macOS · Linux 64-bit</small>
+    <div class="chips"><a class="chip" data-os="win" href="#boxWin"><svg class="ic"><use href="#i-win"/></svg>Windows</a><a class="chip" data-os="linux" href="#boxLinux"><svg class="ic"><use href="#i-linux"/></svg>Linux</a></div>
+    <small>Version <span class="v"></span> · Windows 10 or later · Linux 64-bit</small>
   </div>
   <div id="orbbox" aria-hidden="true"><canvas id="orb"></canvas></div>
 </div></header>
@@ -190,13 +190,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <span class="fn" id="fnWin"></span>
       <div class="row"><a class="btn dlbtn" id="dlWin" href="#"><svg class="ic"><use href="#i-dl"/></svg>Download for Windows</a></div>
     </div>
-    <div id="boxMac">
-      <span class="badge">Recommended for you</span>
-      <h3><svg class="ic"><use href="#i-mac"/></svg>macOS</h3>
-      <p>Disk image for Mac. Open it and drag it to Applications.</p>
-      <span class="fn" id="fnMac"></span>
-      <div class="row"><a class="btn dlbtn" id="dlMac" href="#"><svg class="ic"><use href="#i-dl"/></svg>Download for macOS</a></div>
-    </div>
     <div id="boxLinux">
       <span class="badge">Recommended for you</span>
       <h3><svg class="ic"><use href="#i-linux"/></svg>Linux</h3>
@@ -210,7 +203,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="instalar"><div class="wrap split">
   <div><h2>How to install</h2><p class="sub">Takes less than two minutes.</p>
-    <div class="tabs" role="tablist"><button role="tab" id="tWin" aria-selected="true" aria-controls="pWin">Windows</button><button role="tab" id="tMac" aria-selected="false" aria-controls="pMac">macOS</button><button role="tab" id="tLin" aria-selected="false" aria-controls="pLin">Linux</button></div></div>
+    <div class="tabs" role="tablist"><button role="tab" id="tWin" aria-selected="true" aria-controls="pWin">Windows</button><button role="tab" id="tLin" aria-selected="false" aria-controls="pLin">Linux</button></div></div>
   <div>
     <div class="panel" id="pWin" role="tabpanel" aria-labelledby="tWin">
       <ol class="steps">
@@ -219,14 +212,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <div class="tip">This warning appears because the installer does not have a digital signature yet. It is normal for new programs.</div></li>
         <li><h4>Follow the wizard</h4><p>Choose the install folder and click Install.</p></li>
         <li><h4>Open Codimma</h4><p>Search for “Codimma” in the Start menu, or use the shortcut on your desktop.</p></li>
-      </ol>
-    </div>
-    <div class="panel" id="pMac" role="tabpanel" aria-labelledby="tMac" hidden>
-      <ol class="steps">
-        <li><h4>Download the disk image</h4><p>Click “Download for macOS” and save the file <code class="f-mac"></code>.</p></li>
-        <li><h4>Open and drag</h4><p>Double-click the file and drag Codimma into the <b>Applications</b> folder.</p></li>
-        <li><h4>Open it for the first time</h4><p>If macOS says it cannot verify the app, right-click Codimma and choose <b>Open</b>. Alternatively, go to System Settings → Privacy &amp; Security and click <b>Open Anyway</b>.</p>
-          <div class="tip">This warning appears because the app does not have a digital signature yet. It only happens the first time you open it.</div></li>
       </ol>
     </div>
     <div class="panel" id="pLin" role="tabpanel" aria-labelledby="tLin" hidden>
@@ -274,7 +259,7 @@ sudo apt install ./<span class="f-deb"></span></div>
 
 <section id="atalhos"><div class="wrap">
   <h2>Keyboard shortcuts</h2>
-  <p class="sub">Work without taking your hands off the keyboard. On macOS, use ⌘ instead of Ctrl.</p>
+  <p class="sub">Work without taking your hands off the keyboard. Use Ctrl for these shortcuts.</p>
   <div class="keys">
     <div>Show or hide the explorer<kbd>Ctrl + B</kbd></div>
     <div>Open or close the terminal<kbd>Ctrl + `</kbd></div>
@@ -294,12 +279,12 @@ sudo apt install ./<span class="f-deb"></span></div>
     <details><summary>Where are my API keys stored?</summary><div class="a">They are encrypted on your computer, in the system vault, and never appear on screen again. To delete them, go to Settings → API keys and click Delete.</div></details>
     <details><summary>How do I upgrade my plan?</summary><div class="a">Click the lightning icon in the sidebar, choose a plan (1,000 Kz, 2,000 Kz or 6,000 Kz) and click Pay. Transfer the amount through Multicaixa Express to the number shown on the card and send the proof of payment on the same screen.</div></details>
     <details><summary>Windows blocked the installer. What do I do?</summary><div class="a">Click “More info” and then “Run anyway”. The warning appears because the installer is not digitally signed yet. If your antivirus blocks it, allow it to run.</div></details>
-    <details><summary>How do I uninstall?</summary><div class="a">On Windows, go to Settings → Apps and remove Codimma. On macOS, drag Codimma from the Applications folder to the Trash. On Linux with .deb, run <code>sudo apt remove codimma</code>. With AppImage, just delete the file.</div></details>
+    <details><summary>How do I uninstall?</summary><div class="a">On Windows, go to Settings → Apps and remove Codimma. On Linux with .deb, run <code>sudo apt remove codimma</code>. With AppImage, just delete the file.</div></details>
     <details><summary>The terminal won't open. What now?</summary><div class="a">The terminal only works in the installed version, not in the browser. If it shows an error about the node-pty module, reinstall the latest version of Codimma.</div></details>
   </div>
 </div></section>
 
-<footer><div class="wrap"><span>Codimma · version <span class="v"></span></span><span>Windows, macOS and Linux</span></div></footer>
+<footer><div class="wrap"><span>Codimma · version <span class="v"></span></span><span>Windows and Linux</span></div></footer>
 
 <script>
 /* ===== CONFIGURE HERE ===== */
@@ -309,28 +294,27 @@ const CONFIG = {
   windows: '',                       // direct link to the .exe (optional)
   appimage: '',                      // direct link to the .AppImage (optional)
   deb: '',                           // direct link to the .deb (optional)
-  mac: ''                            // direct link to the .dmg (optional)
 };
 /* ========================== */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const V = CONFIG.version, FN = { win: `Codimma Setup ${V}.exe`, app: `Codimma-${V}.AppImage`, deb: `codimma_${V}_amd64.deb`, mac: `Codimma-${V}.dmg` };
+const V = CONFIG.version, FN = { win: `Codimma Setup ${V}.exe`, app: `Codimma-${V}.AppImage`, deb: `codimma_${V}_amd64.deb` };
 const configured = !CONFIG.repo.includes('SEU-UTILIZADOR');
 const fallback = `https://github.com/${CONFIG.repo}/releases/latest`;
-const URL_ = { win: CONFIG.windows || fallback, app: CONFIG.appimage || fallback, deb: CONFIG.deb || fallback, mac: CONFIG.mac || fallback };
-const hasLink = k => !!({ win: CONFIG.windows, app: CONFIG.appimage, deb: CONFIG.deb, mac: CONFIG.mac }[k]) || configured;
+const URL_ = { win: CONFIG.windows || fallback, app: CONFIG.appimage || fallback, deb: CONFIG.deb || fallback };
+const hasLink = k => !!({ win: CONFIG.windows, app: CONFIG.appimage, deb: CONFIG.deb }[k]) || configured;
 
 $$('.v').forEach(e => e.textContent = V);
 $$('.f-win').forEach(e => e.textContent = FN.win); $$('.f-app').forEach(e => e.textContent = FN.app); $$('.f-deb').forEach(e => e.textContent = FN.deb);
-$('#fnMac').textContent = FN.mac; $$('.f-mac').forEach(e => e.textContent = FN.mac); $('#fnWin').textContent = FN.win; $('#fnLinux').textContent = FN.app + ' · ' + FN.deb;
+$('#fnWin').textContent = FN.win; $('#fnLinux').textContent = FN.app + ' · ' + FN.deb;
 const bind = (id, k) => { const a = $(id); a.href = URL_[k]; a.rel = 'noopener'; a.onclick = e => {
   if (!hasLink(k)) { e.preventDefault(); $('#note').textContent = 'The download link is not configured yet. Set the repository or the direct links in CONFIG, at the top of the script in this page.'; $('#note').scrollIntoView({ block: 'center' }); } }; };
-bind('#dlWin', 'win'); bind('#dlMac', 'mac'); bind('#dlApp', 'app'); bind('#dlDeb', 'deb');
+bind('#dlWin', 'win'); bind('#dlApp', 'app'); bind('#dlDeb', 'deb');
 
 /* sistema do visitante */
 const ua = navigator.userAgent, plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') + ' ' + ua;
 const mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
-const os = mobile ? '' : /Win/i.test(plat) ? 'win' : /Mac/i.test(plat) ? 'mac' : /Linux|X11/i.test(plat) ? 'linux' : '';
-const NM = { win: 'Windows', mac: 'macOS', linux: 'Linux' }, BOX = { win: '#boxWin', mac: '#boxMac', linux: '#boxLinux' }, PK = { win: 'win', mac: 'mac', linux: 'app' };
+const os = mobile ? '' : /Win/i.test(plat) ? 'win' : /Linux|X11/i.test(plat) ? 'linux' : '';
+const NM = { win: 'Windows', linux: 'Linux' }, BOX = { win: '#boxWin', linux: '#boxLinux' }, PK = { win: 'win', linux: 'app' };
 if (os) {
   document.body.classList.add('has-os'); $(BOX[os]).classList.add('rec');
   $('#heroDl span').textContent = 'Download for ' + NM[os]; bind('#heroDl', PK[os]); bind('#navDl', PK[os]);
@@ -342,9 +326,9 @@ if (os) {
 }
 
 /* separadores */
-const TI = { win: 'Win', mac: 'Mac', linux: 'Lin' };
+const TI = { win: 'Win', linux: 'Lin' };
 function tab(w) { for (const k in TI) { $('#t' + TI[k]).setAttribute('aria-selected', k === w); $('#p' + TI[k]).hidden = k !== w; } }
-$('#tWin').onclick = () => tab('win'); $('#tMac').onclick = () => tab('mac'); $('#tLin').onclick = () => tab('linux');
+$('#tWin').onclick = () => tab('win'); $('#tLin').onclick = () => tab('linux');
 if (os) tab(os);
 
 /* copiar comandos */
