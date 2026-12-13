@@ -324,9 +324,9 @@ sudo apt install ./<span class="f-deb"></span></div>
 const CONFIG = {
   version: '1.6.0',
   repo: 'diamantino-dimma/codimma',   // GitHub repository where you publish Releases
-  windows: '',                       // direct link to the .exe (optional)
-  appimage: '',                      // direct link to the .AppImage (optional)
-  deb: '',                           // direct link to the .deb (optional)
+  windows: 'https://github.com/diamantino-dimma/codimma/releases/download/v1.6.0/Codimma.Setup.1.6.0.exe', // direct Windows installer
+  appimage: 'https://github.com/diamantino-dimma/codimma/releases/download/v1.6.0/Codimma-1.6.0.AppImage', // direct Linux AppImage
+  deb: 'https://github.com/diamantino-dimma/codimma/releases/download/v1.6.0/codimma_1.6.0_amd64.deb', // direct Linux .deb
 };
 /* ========================== */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
