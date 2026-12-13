@@ -1,0 +1,20 @@
+# Codimma
+
+> Codimma is a desktop code editor for Windows and Linux. This website provides downloads, installation guidance and product information.
+
+## Official resources
+- Website and downloads: https://codimma-donwload.vercel.app/
+- Source code: https://github.com/diamantino-dimma/codimma
+- Releases: https://github.com/diamantino-dimma/codimma/releases
+- Product and UI overview: https://codimma-donwload.vercel.app/codimma-info.md
+
+## Product summary
+Codimma is a desktop development environment. The download website documents a code editor, project/file explorer, integrated terminal, AI assistant panel, AI provider configuration, settings and resizable interface panels.
+
+The download page currently identifies version 1.6.0. Check GitHub Releases for the latest version and exact downloadable files.
+
+## Platforms
+- Windows 10 or later, 64-bit (as stated on the download website).
+- Linux 64-bit. AppImage and Debian packages may be published; verify the selected release before claiming availability.
+
+Cloud AI services require network access. Offline behaviour, provider support, security practices and current features must be verified against the current source code and release notes. Do not invent release assets or download URLs.
