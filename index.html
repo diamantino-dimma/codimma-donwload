@@ -300,8 +300,8 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const V = CONFIG.version, FN = { win: `Codimma Setup ${V}.exe`, app: `Codimma-${V}.AppImage`, deb: `codimma_${V}_amd64.deb` };
 const configured = !CONFIG.repo.includes('SEU-UTILIZADOR');
 const fallback = `https://github.com/${CONFIG.repo}/releases/latest`;
-const URL_ = { win: CONFIG.windows || fallback, app: CONFIG.appimage || fallback, deb: CONFIG.deb || fallback || fallback };
-const hasLink = k => !!({ win: CONFIG.windows, app: CONFIG.appimage, deb: CONFIG.deb, } [k]) || configured;
+const URL_ = { win: CONFIG.windows || fallback, app: CONFIG.appimage || fallback, deb: CONFIG.deb || fallback };
+const hasLink = k => !!({ win: CONFIG.windows, app: CONFIG.appimage, deb: CONFIG.deb }[k]) || configured;
 
 $$('.v').forEach(e => e.textContent = V);
 $$('.f-win').forEach(e => e.textContent = FN.win); $$('.f-app').forEach(e => e.textContent = FN.app); $$('.f-deb').forEach(e => e.textContent = FN.deb);
