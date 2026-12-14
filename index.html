@@ -1187,25 +1187,25 @@
     /* ===== CONFIGURE HERE ===== */
     const CONFIG = {
       version: '1.6.0',
-      repo: 'diamantino-dimma/codimma',   // GitHub repository where you publish Releases
-      windows: 'https://github.com/diamantino-dimma/codimma/releases/download/v1.6.0/Codimma.Setup.1.6.0.exe', // direct Windows installer
-      appimage: 'https://github.com/diamantino-dimma/codimma/releases/download/v1.6.0/Codimma-1.6.0.AppImage', // direct Linux AppImage
-      deb: 'https://github.com/diamantino-dimma/codimma/releases/download/v1.6.0/codimma_1.6.0_amd64.deb', // direct Linux .deb
+      repo: 'diamantino-dimma/codimma-donwload',   // GitHub repository where you publish Releases
+      windows: 'https://github.com/diamantino-dimma/codimma-donwload/releases/download/v1.6.0/Codimma.Setup.1.6.0.exe', // direct Windows installer
+      appimage: 'https://github.com/diamantino-dimma/codimma-donwload/releases/download/v1.6.0/Codimma-1.6.0.AppImage', // direct Linux AppImage
+      deb: 'https://github.com/diamantino-dimma/codimma-donwload/releases/download/v1.6.0/codimma_1.6.0_amd64.deb', // direct Linux .deb
     };
     /* ========================== */
     const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-    const V = CONFIG.version, FN = {win: `Codimma Setup ${V}.exe`, app: `Codimma-${V}.AppImage`, deb: `codimma_${V}_amd64.deb`};
+    const V = CONFIG.version, FN = { win: `Codimma Setup ${V}.exe`, app: `Codimma-${V}.AppImage`, deb: `codimma_${V}_amd64.deb` };
     const configured = !CONFIG.repo.includes('SEU-UTILIZADOR');
     const fallback = `https://github.com/${CONFIG.repo}/releases/latest`;
-    const URL_ = {win: CONFIG.windows || fallback, app: CONFIG.appimage || fallback, deb: CONFIG.deb || fallback};
-    const hasLink = k => !!({win: CONFIG.windows, app: CONFIG.appimage, deb: CONFIG.deb}[k]) || configured;
+    const URL_ = { win: CONFIG.windows || fallback, app: CONFIG.appimage || fallback, deb: CONFIG.deb || fallback };
+    const hasLink = k => !!({ win: CONFIG.windows, app: CONFIG.appimage, deb: CONFIG.deb }[k]) || configured;
 
     $$('.v').forEach(e => e.textContent = V);
     $$('.f-win').forEach(e => e.textContent = FN.win); $$('.f-app').forEach(e => e.textContent = FN.app); $$('.f-deb').forEach(e => e.textContent = FN.deb);
     $('#fnWin').textContent = FN.win; $('#fnLinux').textContent = FN.app + ' · ' + FN.deb;
     const bind = (id, k) => {
       const a = $(id); a.href = URL_[k]; a.rel = 'noopener'; a.onclick = e => {
-        if (!hasLink(k)) {e.preventDefault(); $('#note').textContent = 'The download link is not configured yet. Set the repository or the direct links in CONFIG, at the top of the script in this page.'; $('#note').scrollIntoView({block: 'center'});}
+        if (!hasLink(k)) { e.preventDefault(); $('#note').textContent = 'The download link is not configured yet. Set the repository or the direct links in CONFIG, at the top of the script in this page.'; $('#note').scrollIntoView({ block: 'center' }); }
       };
     };
     bind('#dlWin', 'win'); bind('#dlApp', 'app'); bind('#dlDeb', 'deb');
@@ -1214,7 +1214,7 @@
     const ua = navigator.userAgent, plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') + ' ' + ua;
     const mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
     const os = mobile ? '' : /Win/i.test(plat) ? 'win' : /Linux|X11/i.test(plat) ? 'linux' : '';
-    const NM = {win: 'Windows', linux: 'Linux'}, BOX = {win: '#boxWin', linux: '#boxLinux'}, PK = {win: 'win', linux: 'app'};
+    const NM = { win: 'Windows', linux: 'Linux' }, BOX = { win: '#boxWin', linux: '#boxLinux' }, PK = { win: 'win', linux: 'app' };
     if (os) {
       document.body.classList.add('has-os'); $(BOX[os]).classList.add('rec');
       $('#heroDl span').textContent = 'Download for ' + NM[os]; bind('#heroDl', PK[os]); bind('#navDl', PK[os]);
@@ -1226,15 +1226,15 @@
     }
 
     /* separadores */
-    const TI = {win: 'Win', linux: 'Lin'};
-    function tab(w) {for (const k in TI) {$('#t' + TI[k]).setAttribute('aria-selected', k === w); $('#p' + TI[k]).hidden = k !== w;} }
+    const TI = { win: 'Win', linux: 'Lin' };
+    function tab(w) { for (const k in TI) { $('#t' + TI[k]).setAttribute('aria-selected', k === w); $('#p' + TI[k]).hidden = k !== w; } }
     $('#tWin').onclick = () => tab('win'); $('#tLin').onclick = () => tab('linux');
     if (os) tab(os);
 
     /* copiar comandos */
     $$('.cp').forEach(b => b.onclick = async () => {
       const box = b.parentElement, txt = [...box.childNodes].filter(n => n !== b).map(n => n.textContent).join('');
-      try {await navigator.clipboard.writeText(txt);} catch {const t = document.createElement('textarea'); t.value = txt; document.body.append(t); t.select(); document.execCommand('copy'); t.remove();}
+      try { await navigator.clipboard.writeText(txt); } catch { const t = document.createElement('textarea'); t.value = txt; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
       b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1600);
     });
 
@@ -1244,7 +1244,7 @@
       const N = 420, pts = [], edges = [];
       for (let i = 0; i < N; i++) {
         const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.399963;
-        pts.push({x: Math.cos(a) * r, y, z: Math.sin(a) * r, k: i % 10 < 6 ? 0 : (i % 10 < 9 ? 1 : 2)});
+        pts.push({ x: Math.cos(a) * r, y, z: Math.sin(a) * r, k: i % 10 < 6 ? 0 : (i % 10 < 9 ? 1 : 2) });
       }
       for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
         const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, dz = pts[i].z - pts[j].z;
@@ -1263,13 +1263,13 @@
         const ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax);
         const proj = (x, y, z) => {
           const x1 = x * ca + z * sa, z1 = -x * sa + z * ca, y2 = y * cb - z1 * sb, z2 = y * sb + z1 * cb, s = 1 / (1 - z2 * 0.35);
-          return {x: ox + x1 * R * s, y: oy + y2 * R * s, z: z2, s};
+          return { x: ox + x1 * R * s, y: oy + y2 * R * s, z: z2, s };
         };
         c.clearRect(0, 0, W, H);
         const g = c.createRadialGradient(ox, oy, R * .2, ox, oy, R * 1.3);
         g.addColorStop(0, 'rgba(204,9,47,.18)'); g.addColorStop(.6, 'rgba(255,203,0,.05)'); g.addColorStop(1, 'rgba(0,0,0,0)');
         c.fillStyle = g; c.fillRect(0, 0, W, H);
-        const P = pts.map(p => ({...proj(p.x, p.y, p.z), k: p.k}));
+        const P = pts.map(p => ({ ...proj(p.x, p.y, p.z), k: p.k }));
         c.lineWidth = 1;
         for (const [i, j] of edges) {
           const a = P[i], b = P[j], al = .05 + .22 * (((a.z + b.z) / 2 + 1) / 2), hot = (i + j) % 29 === 0;
@@ -1281,16 +1281,16 @@
           c.fillStyle = p.k === 1 ? `rgba(204,9,47,${al})` : p.k === 2 ? `rgba(255,203,0,${al})` : `rgba(${col},${al * .8})`;
           c.beginPath(); c.arc(p.x, p.y, (p.k ? 2.2 : 1.5) * p.s, 0, 6.2832); c.fill();
         }
-        const ring = th => {const x = 1.38 * Math.cos(th), z = 1.38 * Math.sin(th), tz = .5; return proj(x * Math.cos(tz), x * Math.sin(tz), z);};
+        const ring = th => { const x = 1.38 * Math.cos(th), z = 1.38 * Math.sin(th), tz = .5; return proj(x * Math.cos(tz), x * Math.sin(tz), z); };
         c.strokeStyle = `rgba(${col},.16)`; c.beginPath();
-        for (let i = 0; i <= 120; i++) {const q = ring(i / 120 * 6.2832); i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y);}
+        for (let i = 0; i <= 120; i++) { const q = ring(i / 120 * 6.2832); i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y); }
         c.stroke();
         const sat = ring(reduce ? 1 : t * 0.6);
         c.fillStyle = 'rgba(255,203,0,.25)'; c.beginPath(); c.arc(sat.x, sat.y, 9, 0, 6.2832); c.fill();
         c.fillStyle = '#ffcb00'; c.beginPath(); c.arc(sat.x, sat.y, 3.2, 0, 6.2832); c.fill();
         if (!reduce) requestAnimationFrame(draw);
       }
-      $('.hero').addEventListener('mousemove', e => {const r = box.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;});
+      $('.hero').addEventListener('mousemove', e => { const r = box.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; });
       new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(cv);
       addEventListener('resize', size); size(); if (!reduce) requestAnimationFrame(draw);
     })();
@@ -1303,27 +1303,27 @@
       const sc = spr.getContext('2d'), g = sc.createRadialGradient(64, 64, 0, 64, 64, 64);
       g.addColorStop(0, 'rgba(255,70,70,.55)'); g.addColorStop(.45, 'rgba(204,9,47,.25)'); g.addColorStop(1, 'rgba(204,9,47,0)');
       sc.fillStyle = g; sc.fillRect(0, 0, 128, 128);
-      const puff = init => {const max = 9 + Math.random() * 8; return {x: Math.random() * W, y: init ? H * (.4 + Math.random() * .8) : H + 60, r: 110 + Math.random() * 160, vx: (Math.random() - .5) * 14, vy: -(12 + Math.random() * 22), life: init ? Math.random() * max : 0, max, ph: Math.random() * 6.28};};
+      const puff = init => { const max = 9 + Math.random() * 8; return { x: Math.random() * W, y: init ? H * (.4 + Math.random() * .8) : H + 60, r: 110 + Math.random() * 160, vx: (Math.random() - .5) * 14, vy: -(12 + Math.random() * 22), life: init ? Math.random() * max : 0, max, ph: Math.random() * 6.28 }; };
       function size() {
         const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
         cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
-        stars = Array.from({length: Math.round(W * H / 9000)}, () => ({x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .5, p: Math.random() * 6.28, s: Math.random() * 1.5 + .5}));
-        smoke = Array.from({length: Math.round(Math.min(30, W / 40))}, () => puff(true));
+        stars = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .5, p: Math.random() * 6.28, s: Math.random() * 1.5 + .5 }));
+        smoke = Array.from({ length: Math.round(Math.min(30, W / 40)) }, () => puff(true));
         if (reduce) frame(0);
       }
       function frame(ts) {
         const dt = Math.min(.05, (ts - last) / 1000 || 0), t = ts / 1000; last = ts;
         c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; c.fillStyle = '#fff';
-        for (const s of stars) {c.globalAlpha = .15 + .5 * (.5 + .5 * Math.sin(t * s.s + s.p)); c.fillRect(s.x, s.y, s.r, s.r);}
+        for (const s of stars) { c.globalAlpha = .15 + .5 * (.5 + .5 * Math.sin(t * s.s + s.p)); c.fillRect(s.x, s.y, s.r, s.r); }
         c.globalCompositeOperation = 'lighter';
         for (const p of smoke) {
-          if (!reduce) {p.life += dt; p.y += p.vy * dt; p.x += p.vx * dt + Math.sin(t * .4 + p.ph) * 10 * dt; if (p.life > p.max) Object.assign(p, puff(false));}
+          if (!reduce) { p.life += dt; p.y += p.vy * dt; p.x += p.vx * dt + Math.sin(t * .4 + p.ph) * 10 * dt; if (p.life > p.max) Object.assign(p, puff(false)); }
           const k = Math.min(1, p.life / p.max), r = p.r * (1 + .35 * k);
           c.globalAlpha = Math.sin(Math.PI * k) * .42; c.drawImage(spr, p.x - r, p.y - r, r * 2, r * 2);
         }
         c.globalCompositeOperation = 'source-over';
         if (!reduce) {
-          if (ts > next) {shoots.push({x: W * (.35 + Math.random() * .65), y: Math.random() * H * .45, vx: -(520 + Math.random() * 300), vy: 240 + Math.random() * 160, life: 0}); next = ts + 2200 + Math.random() * 4200;}
+          if (ts > next) { shoots.push({ x: W * (.35 + Math.random() * .65), y: Math.random() * H * .45, vx: -(520 + Math.random() * 300), vy: 240 + Math.random() * 160, life: 0 }); next = ts + 2200 + Math.random() * 4200; }
           shoots = shoots.filter(q => q.life < .9);
           for (const q of shoots) {
             q.life += dt; q.x += q.vx * dt; q.y += q.vy * dt;
