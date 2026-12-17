@@ -31,7 +31,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Windows 10 or later, Linux",
   "description": "A desktop development environment with code editor, project explorer, integrated terminal and AI assistant.",
-  "softwareVersion": "1.6.0",
+  "softwareVersion": "1.7.3",
   "url": "https://codimma-donwload.vercel.app/",
   "downloadUrl": "https://github.com/diamantino-dimma/codimma/releases",
   "codeRepository": "https://github.com/diamantino-dimma/codimma",
@@ -1184,31 +1184,139 @@
   </footer>
 
   <script>
-    /* ===== CONFIGURE HERE ===== */
-    const CONFIG = {
-      version: '1.6.0',
-      repo: 'diamantino-dimma/codimma-donwload',   // GitHub repository where you publish Releases
-      windows: 'https://github.com/diamantino-dimma/codimma-donwload/releases/download/v1.6.0/Codimma.Setup.1.6.0.exe', // direct Windows installer
-      appimage: 'https://github.com/diamantino-dimma/codimma-donwload/releases/download/v1.6.0/Codimma-1.6.0.AppImage', // direct Linux AppImage
-      deb: 'https://github.com/diamantino-dimma/codimma-donwload/releases/download/v1.6.0/codimma_1.6.0_amd64.deb', // direct Linux .deb
-    };
-    /* ========================== */
+    /* ===== RELEASES DINÂMICAS DO GITHUB ===== */
+    const CONFIG = { repo: 'diamantino-dimma/codimma-donwload', historyLimit: 10 };
     const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-    const V = CONFIG.version, FN = { win: `Codimma Setup ${V}.exe`, app: `Codimma-${V}.AppImage`, deb: `codimma_${V}_amd64.deb` };
-    const configured = !CONFIG.repo.includes('SEU-UTILIZADOR');
-    const fallback = `https://github.com/${CONFIG.repo}/releases/latest`;
-    const URL_ = { win: CONFIG.windows || fallback, app: CONFIG.appimage || fallback, deb: CONFIG.deb || fallback };
-    const hasLink = k => !!({ win: CONFIG.windows, app: CONFIG.appimage, deb: CONFIG.deb }[k]) || configured;
+    const API = `https://api.github.com/repos/${CONFIG.repo}`;
+    const GITHUB_RELEASES = `https://github.com/${CONFIG.repo}/releases`;
+    let currentRelease = null;
+    const assetsByType = { win: null, app: null, deb: null };
+    const fileName = asset => asset ? asset.name : 'Not available in this release';
 
-    $$('.v').forEach(e => e.textContent = V);
-    $$('.f-win').forEach(e => e.textContent = FN.win); $$('.f-app').forEach(e => e.textContent = FN.app); $$('.f-deb').forEach(e => e.textContent = FN.deb);
-    $('#fnWin').textContent = FN.win; $('#fnLinux').textContent = FN.app + ' · ' + FN.deb;
+    function setDownload(id, asset, label) {
+      const link = $(id);
+      if (!link) return;
+      if (asset && asset.browser_download_url) {
+        link.href = asset.browser_download_url;
+        link.hidden = false;
+        link.setAttribute('aria-disabled', 'false');
+        link.removeAttribute('title');
+        link.onclick = null;
+      } else {
+        link.href = '#baixar';
+        link.hidden = true;
+        link.setAttribute('aria-disabled', 'true');
+        link.title = label + ' is not available in the latest release';
+        link.onclick = event => event.preventDefault();
+      }
+    }
+
+    function updateVersion(version) {
+      $$('.v').forEach(element => element.textContent = version);
+      $$('.f-win').forEach(element => element.textContent = fileName(assetsByType.win));
+      $$('.f-app').forEach(element => element.textContent = fileName(assetsByType.app));
+      $$('.f-deb').forEach(element => element.textContent = fileName(assetsByType.deb));
+      $('#fnWin').textContent = fileName(assetsByType.win);
+      $('#fnLinux').textContent = [assetsByType.app, assetsByType.deb].filter(Boolean).map(asset => asset.name).join(' · ') || 'Linux packages not available yet';
+      const schema = $('script[type="application/ld+json"]');
+      if (schema) {
+        try {
+          const data = JSON.parse(schema.textContent);
+          data.softwareVersion = version;
+          data.downloadUrl = GITHUB_RELEASES;
+          schema.textContent = JSON.stringify(data);
+        } catch (error) { console.warn('Could not update software metadata:', error); }
+      }
+      const note = $('#note');
+      if (note) note.textContent = '';
+      setDownload('#dlWin', assetsByType.win, 'Windows installer');
+      setDownload('#dlApp', assetsByType.app, 'Linux AppImage');
+      setDownload('#dlDeb', assetsByType.deb, 'Linux .deb package');
+      const winAvailable = !!assetsByType.win, linuxAvailable = !!(assetsByType.app || assetsByType.deb);
+      $('#boxWin').classList.toggle('unavailable', !winAvailable);
+      $('#boxLinux').classList.toggle('unavailable', !linuxAvailable);
+      if (!winAvailable || !linuxAvailable) {
+        note.textContent = 'Some installers have not been published in the latest release yet. Check the release assets on GitHub; unavailable download buttons are hidden.';
+      }
+      if (!winAvailable && !linuxAvailable) {
+        note.textContent = 'No compatible installers were found in the latest release. Please try again later or view all releases on GitHub.';
+      }
+    }
+
+    function renderReleaseHistory(releases) {
+      const list = $('#releaseHistoryList');
+      if (!list) return;
+      list.replaceChildren();
+      const published = releases.filter(release => !release.draft);
+      if (!published.length) {
+        list.textContent = 'No published releases found yet.';
+        return;
+      }
+      for (const release of published) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = release.html_url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = release.name || release.tag_name;
+        const date = document.createElement('span');
+        date.textContent = release.published_at ? ' · ' + new Date(release.published_at).toLocaleDateString() : '';
+        item.append(link, date);
+        list.append(item);
+      }
+    }
+
+    async function loadGitHubReleases() {
+      const note = $('#note');
+      try {
+        const headers = { Accept: 'application/vnd.github+json' };
+        const latestResponse = await fetch(`${API}/releases/latest`, { headers, cache: 'no-store' });
+        if (!latestResponse.ok) throw new Error(latestResponse.status === 404 ? 'No published release was found.' : `GitHub API returned ${latestResponse.status}.`);
+        const release = await latestResponse.json();
+        currentRelease = release;
+        const assets = Array.isArray(release.assets) ? release.assets : [];
+        assetsByType.win = assets.find(asset => /\.exe$/i.test(asset.name) && !/\.blockmap$/i.test(asset.name) && /setup|installer/i.test(asset.name))
+          || assets.find(asset => /\.exe$/i.test(asset.name) && !/\.blockmap$/i.test(asset.name));
+        assetsByType.app = assets.find(asset => /\.appimage$/i.test(asset.name));
+        assetsByType.deb = assets.find(asset => /\.deb$/i.test(asset.name));
+        const version = String(release.tag_name || release.name || 'Latest').replace(/^v/i, '');
+        updateVersion(version);
+        const historyResponse = await fetch(`${API}/releases?per_page=${CONFIG.historyLimit}`, { headers, cache: 'no-store' });
+        if (historyResponse.ok) renderReleaseHistory(await historyResponse.json());
+        if (note && !note.textContent) note.textContent = `Latest release: ${release.tag_name}. Downloads are served directly from GitHub.`;
+      } catch (error) {
+        console.error('Could not load Codimma releases:', error);
+        if (note) note.textContent = `Unable to load the latest release from GitHub: ${error.message} Please try again or view all releases.`;
+        ['#dlWin', '#dlApp', '#dlDeb'].forEach(id => {
+          const link = $(id);
+          if (link) { link.hidden = true; link.href = '#baixar'; }
+        });
+        const history = $('#releaseHistoryList');
+        if (history) {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = GITHUB_RELEASES; link.textContent = 'View all Codimma releases on GitHub';
+          link.target = '_blank'; link.rel = 'noopener noreferrer';
+          item.append(link); history.replaceChildren(item);
+        }
+        $$('.v').forEach(element => element.textContent = '—');
+      }
+    }
+
     const bind = (id, k) => {
-      const a = $(id); a.href = URL_[k]; a.rel = 'noopener'; a.onclick = e => {
-        if (!hasLink(k)) { e.preventDefault(); $('#note').textContent = 'The download link is not configured yet. Set the repository or the direct links in CONFIG, at the top of the script in this page.'; $('#note').scrollIntoView({ block: 'center' }); }
+      const a = $(id);
+      if (!a) return;
+      a.rel = 'noopener';
+      a.onclick = event => {
+        if (!assetsByType[k]) {
+          event.preventDefault();
+          $('#note').textContent = 'This installer is not available in the latest published release yet.';
+          $('#note').scrollIntoView({ block: 'center' });
+        }
       };
     };
     bind('#dlWin', 'win'); bind('#dlApp', 'app'); bind('#dlDeb', 'deb');
+    loadGitHubReleases();
 
     /* sistema do visitante */
     const ua = navigator.userAgent, plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '') + ' ' + ua;
