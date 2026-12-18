@@ -6,6 +6,8 @@
 - Official download website: https://codimma-donwload.vercel.app/
 - Source repository: https://github.com/diamantino-dimma/codimma
 - Releases: https://github.com/diamantino-dimma/codimma/releases
+diamantino-dev.vercel.app
+
 - Version shown on the download website: 1.6.0
 
 ## What Codimma is
